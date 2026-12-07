@@ -20,7 +20,7 @@ test('teacher controls are hidden until Hub grants staff access', () => {
 });
 
 test('Essay app uses Cambridge suite branding', () => {
-  assert.match(html, /cambridge-english-header\.png/);
+  assert.match(html, /class="studio-logo"><img src="https:\/\/tobypottas-sketch\.github\.io\/igcse-self-study-hub\/assets\/cambridge-assessment-english\.webp" alt="Cambridge English"/);
   assert.match(css, /CAMBRIDGE SUITE VISUAL REFRESH/);
   assert.match(css, /--teal:/);
   assert.match(css, /--plum:/);
