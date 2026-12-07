@@ -957,6 +957,25 @@ body{background:#edf3f5;color:var(--essay-navy)}
 
 @media screen{.studio-shell{position:relative;background:none;border:0;box-shadow:none;margin:0;padding:0}.studio-shell .tab-nav{max-width:1420px;width:calc(100% - 48px);margin:0 auto 12px}@media(max-width:620px){.studio-shell .tab-nav{width:calc(100% - 20px)}}}@media print{.studio-shell{display:none!important}}
 </style>
+<style id="writing-studio-toolbar">
+@media screen{
+#writingStudioBanner{grid-template-columns:174px minmax(0,1fr) 269px}
+#writingStudioBanner .studio-actions{grid-template-rows:38px;align-content:center}
+.studio-toolbar{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px;width:calc(100% - 48px);max-width:1420px;margin:0 auto 12px;padding:0;color:#506b79;font:500 12px/1.3 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.shell>.studio-toolbar{width:100%}
+.studio-toolbar :is(.studio-control,.btn-mode){appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;margin:0;padding:8px 12px;border:1px solid #bdd8dc;border-radius:10px;background:#fff;color:#096e72;font:750 13px/1.25 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-decoration:none;box-shadow:none;cursor:pointer}
+.studio-toolbar :is(.studio-control,.btn-mode).active,.studio-toolbar .studio-primary{background:#183f57;color:#fff;border-color:#183f57}
+.studio-toolbar .study-mode-toggle{display:inline-flex;gap:3px;padding:3px;margin:0;border:1px solid #bdd8dc;border-radius:10px;background:#fff;box-shadow:none}
+.studio-toolbar .study-mode-toggle .btn-mode{min-height:30px;padding:5px 8px;border:0;border-radius:7px}
+.studio-toolbar :is(.studio-status,.autosave-indicator){display:inline-flex;align-items:center;gap:5px;margin:0;padding:0;background:none;border:0;box-shadow:none;color:#506b79;font:500 12px/1.3 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.studio-toolbar #autosaveLabel{font-size:12px!important;opacity:1!important}
+.studio-toolbar [hidden]{display:none!important}
+.studio-toolbar :is(button,a):focus-visible{outline:3px solid #226187;outline-offset:2px}
+@media(max-width:1100px){#writingStudioBanner{grid-template-columns:150px minmax(0,1fr)}#writingStudioBanner .studio-actions{grid-template-rows:auto}}
+@media(max-width:620px){#writingStudioBanner{grid-template-columns:104px minmax(0,1fr)}.studio-toolbar{width:calc(100% - 20px);justify-content:flex-start}}
+}
+@media print{.studio-toolbar{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -978,12 +997,13 @@ body{background:#edf3f5;color:var(--essay-navy)}
  <div class="studio-title"><span class="studio-eyebrow">CAMBRIDGE IGCSE ESL 0511 · EXERCISE 6</span><h1>Essay Writing Studio</h1><p class="studio-subtitle">Plan, write and improve a clear, balanced argument.</p></div>
  <div class="studio-actions">
  <div class="studio-action-row"><a class="hub-return-link studio-back" href="https://tobypottas-sketch.github.io/igcse-self-study-hub/" target="_top" rel="noopener">← Back to Hub</a><span class="studio-chip">120–160 words</span></div>
- <div class="studio-action-row"><div class="study-mode-toggle no-print" id="studyModeToggle" aria-label="Study mode">
+ 
+ </div>
+ </div></div>
+<div class="studio-toolbar" role="group" aria-label="Writing controls"><div class="study-mode-toggle no-print" id="studyModeToggle" aria-label="Study mode">
         <button class="btn-mode active" id="btnPracticeMode" onclick="setStudyMode('practice')">Practice</button>
         <button class="btn-mode" id="btnExamMode" onclick="setStudyMode('exam')">Exam</button>
       </div><button class="btn-mode studio-control" id="btnTeacherToggle" onclick="toggleTeacherMode()" style="display:none;">Teacher Mode</button><span class="autosave-indicator no-print" title="Autosave status"><span class="autosave-dot saved" id="autosaveDot"></span><span id="autosaveLabel" style="font-size:0.7rem;opacity:0.8;">Saved</span></span></div>
- </div>
- </div></div>
   <nav class="tab-nav" id="tabNav">
     <button class="tab-btn active" data-tab="task" onclick="switchTab('task')">Task</button>
     <button class="tab-btn" data-tab="plan" onclick="switchTab('plan')">Plan</button>
