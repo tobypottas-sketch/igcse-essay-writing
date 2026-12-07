@@ -799,6 +799,115 @@ textarea:focus,input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 
 @media(max-width:650px){.model-paragraph{grid-template-columns:1fr;gap:8px}.model-section{padding:10px}}
 @media(max-width:900px){.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:550px){.quick-grid,.quick-options{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-options{grid-template-columns:1fr}.quick-home{padding:12px}.quick-studio>div{flex-basis:100%}}
+</style><style id="essay-academic-identity">
+/* Academic identity: scoped presentation layer. No changes to writing state or exam controls. */
+@media screen {
+:root{--essay-navy:#18364c;--essay-teal:#096e72;--essay-gold:#95601d;--essay-muted:#465d6e}
+body{background:#edf3f5;color:var(--essay-navy)}
+.app-header{background:linear-gradient(115deg,#e1f1f0 0%,#f8fbfc 60%,#e8eff6);border-color:#b6d4d9}
+.header-titles h1{color:#18364c}.header-titles .subtitle{color:#3c596b;font-size:1rem}
+.tab-nav{background:#e0e9ee;border-color:#c2d3df}
+.tab-nav .tab-btn{font-size:.95rem;color:#304e63}
+.tab-nav .tab-btn.active{background:#183f57;color:white;box-shadow:0 2px 5px #183f5726}
+.tab-nav .tab-btn[aria-disabled="true"]{opacity:.55}
+#panel-task .quick-home{padding:22px;border-color:#c1d5df;background:#fff;border-radius:19px;box-shadow:0 8px 22px #18364c0b}
+.quick-heading{padding:17px 20px;background:linear-gradient(110deg,#17394f,#17686c);border-radius:12px;color:#fff}
+.quick-heading h2{color:#fff;font-size:clamp(1.55rem,2.8vw,2.1rem);line-height:1.2;margin:6px 0}
+.quick-heading .quick-kicker{color:#c5e9ec;font-size:.78rem}
+.quick-heading p{color:#f0fafb;font-size:1rem}
+.quick-grid{gap:12px;margin:15px 0}
+.quick-category{--skill:#226187;--tint:#eaf3fa;--line:#c0d8e7;background:var(--tint);border:1px solid var(--line);border-top:5px solid var(--skill);border-radius:12px;padding:15px;min-height:126px;color:var(--skill);transition:background .15s,box-shadow .15s}
+.quick-category:nth-child(2){--skill:#146c60;--tint:#e9f6f0;--line:#bcded0}
+.quick-category:nth-child(3){--skill:#665099;--tint:#f1edf9;--line:#d9cdec}
+.quick-category:nth-child(4){--skill:#87591c;--tint:#fbf3e4;--line:#e9d5af}
+.quick-category:nth-child(5){--skill:#91485b;--tint:#f9eef2;--line:#e8c8d2}
+.quick-category strong{font-size:1.12rem;line-height:1.25}
+.quick-category span{font-size:.94rem;line-height:1.35;color:#344e60}
+.quick-category small{font-size:.83rem;color:var(--skill)}
+.quick-category:hover{background:var(--tint);border-color:var(--skill);box-shadow:0 3px 10px #17394f20}
+.quick-category:focus-visible{outline-color:var(--skill)}
+.quick-studio,.model-entry{padding:15px 18px;border:1px solid #c6dce1;border-radius:12px;background:#edf7f7}
+.quick-studio strong,.model-entry strong{font-size:1.16rem;color:#154d57}
+.quick-studio p,.model-entry p{font-size:.95rem;color:#3e5869;line-height:1.45}
+.model-entry{background:#f1edf8;border-color:#d9cfea}
+.model-entry strong{color:#594180}
+.model-entry #modelOpen{color:#594180;border-color:#c6b8e0;background:#fff}
+.quick-session{border:1px solid #c1d6e1;border-top:5px solid #236587;border-radius:12px;padding:18px;background:#f5f9fc}
+.quick-session h3{font-size:1.35rem;color:#1a4e6d}
+.quick-prompt{font-size:1.13rem;line-height:1.5;margin:10px 0 14px}
+.quick-option{background:#fff;border-color:#b9d1de;font-size:1rem;line-height:1.5;padding:13px 16px}
+.quick-feedback{font-size:1rem;line-height:1.5}
+.quick-session .btn:disabled{background:#e0e8ed!important;color:#536875!important;box-shadow:none!important;cursor:not-allowed;opacity:1}
+.model-section{background:#f8f6fb;border-color:#d9cfea}
+.model-section h3{font-size:1.35rem;color:#594180}
+.model-note,.model-section details{font-size:.94rem;color:#46566a}
+.model-paragraph p{font-size:1.05rem;line-height:1.65}
+.model-annotation{background:#eee8f7;border-color:#8065ad;padding:10px 12px;border-radius:0 8px 8px 0;color:#453664}
+.model-annotation strong{font-size:.95rem}.model-annotation p{font-size:.94rem;line-height:1.5}
+#panel-task #practicePicker{border-color:#c4d5df}
+#panel-task .practice-note{font-size:.94rem;color:#465d6e;line-height:1.5;max-width:100ch}
+#panel-task .task-banner{background:#fff;border-color:#bcd7dd;border-left-color:#137e80}
+#panel-task .task-banner.essay-task-empty{background:#f5f8fa}
+#panel-task .task-banner.essay-task-empty .task-question{font-size:1rem;color:#465d6e;font-weight:600}
+.quick-task-reference{background:#eaf4f8;border-color:#bad4df;border-left:4px solid #28698d;font-size:1rem}
+.quick-task-reference strong{font-size:.85rem;color:#1e5d7b}
+#panel-plan .essay-plan-card > .card-header,#panel-review > .card > .card-header,#panel-preview > .card > .card-header,#panel-drafts > .card > .card-header{background:#e8f0f5;border-bottom-color:#cbdbe4;padding-block:13px}
+#panel-plan .card-header h3,#panel-review .card-header h3,#panel-preview .card-header h3,#panel-drafts .card-header h3{font-size:1.23rem;line-height:1.35;color:#18364c}
+#panel-plan .essay-plan-card > .card-body{padding:17px 22px}
+#panel-plan .essay-plan-intro{font-size:1rem;margin-bottom:14px;color:#3d5669}
+#panel-plan .essay-plan-stages{gap:12px}
+#panel-plan .essay-plan-stage{--stage:#236587;--stage-bg:#eff5fa;--stage-line:#c4d9e7;background:var(--stage-bg);border-color:var(--stage-line);border-left:4px solid var(--stage);padding:13px 16px}
+#panel-plan .essay-plan-stage:nth-child(2){--stage:#176c60;--stage-bg:#edf7f2;--stage-line:#c1ded2}
+#panel-plan .essay-plan-stage:nth-child(3){--stage:#685099;--stage-bg:#f3eff9;--stage-line:#d9cfee}
+#panel-plan .essay-plan-stage:nth-child(4){--stage:#87591c;--stage-bg:#fbf4e8;--stage-line:#e9d9b9}
+#panel-plan .essay-plan-stage-heading{padding-bottom:9px;margin-bottom:10px;border-color:var(--stage-line)}
+#panel-plan .essay-plan-stage-number{background:var(--stage);color:white;font-size:1rem}
+#panel-plan .essay-plan-stage-heading h4{font-size:1.2rem;color:var(--stage)}
+#panel-plan .essay-plan-stage-heading p{font-size:.95rem;color:#40586a}
+#panel-plan .essay-plan-fields label{font-size:1rem;line-height:1.4;margin-bottom:6px}
+#panel-plan .essay-plan-fields textarea{min-height:76px;height:76px;font-size:1rem;padding:10px 12px;border-color:var(--stage-line)}
+#panel-plan .essay-plan-stage--final .form-row{max-width:none}
+#panel-draft .draft-paper{border-top:5px solid #176c60;padding-top:24px}
+#panel-draft .draft-paper-heading h2{font-size:1.9rem}
+#panel-draft .draft-paper .card-header h3{font-size:1.2rem}
+#panel-draft .draft-paper > .card{padding-block:16px}
+#panel-draft .draft-paper textarea{font-size:1.05rem;line-height:1.6}
+#panel-draft #wcMeter{border-color:#b6d6d4;background:#edf7f5}
+#panel-draft #wcMeter .wc-meter-labels,#panel-draft .section-wc-item .swc-label{font-size:.82rem}
+#panel-review > .review-performance-card > .card-header{background:#183f57;color:white;padding-block:10px}
+#panel-review > .review-performance-card .card-header h3{color:white;font-size:1.15rem}
+#panel-review .review-performance-card .perf-card{background:#eaf3f9;border-color:#c3d9e8;padding:10px 13px}
+#panel-review .review-performance-card .perf-grid .perf-card:nth-child(2){background:#e8f6ef;border-color:#b8dbcc}
+#panel-review .review-performance-card .perf-grade-card{background:#f0edf8;border-color:#d8ccec}
+#panel-review .review-performance-card .perf-card .perf-label{font-size:.78rem;color:#3e5367}
+#panel-review .review-performance-card .perf-card .perf-value{font-size:1.4rem;color:#183f57}
+#panel-review .review-performance-card .perf-grade-card .perf-value{font-size:1.08rem}
+#panel-review .review-estimate-note{font-size:.9rem;color:#465d6e}
+#panel-review .review-priority-card > .card-header{background:#eaf4f1;border-bottom-color:#c5ded6}
+#panel-review .review-priorities li.review-target{background:#f2f8f6;border-color:#c8ded6;border-left:4px solid #28776a;padding:13px}
+#panel-review .review-priorities li::before{background:#236c64;color:#fff;font-size:.86rem}
+#panel-review .review-target-content strong{font-size:1.14rem}
+#panel-review .review-target-content p,#panel-review .review-target-action{font-size:1rem;line-height:1.5}
+#panel-review .review-target-action{background:#e4f1ed;border-radius:6px;padding:7px 9px;color:#204e48}
+#panel-review .review-target-area,#panel-review .review-target-kind{font-size:.85rem}
+#panel-review .review-edit-target{font-size:.92rem;color:#165c58}
+#panel-review #checkGrid .check-section{background:#f2f6fa;border-color:#d0dce6}
+#panel-review .check-section h4,#panel-review .check-item{font-size:1rem}
+#panel-review #langFeedback{font-size:1rem}
+#panel-preview > .card > .card-header{background:#e7eff6}
+#panel-preview > .card > .card-body{background:#e9eff4;padding:22px}
+#panel-preview #essayPreview{border-color:#bdcedb;box-shadow:0 5px 20px #18364c13;font-size:1.05rem;line-height:1.75;padding:30px 36px}
+#panel-preview .card-header .btn-group .btn{font-size:.92rem}
+#panel-drafts .draft-item-name{font-size:1rem}
+@media(max-width:700px){
+ #panel-task .quick-home{padding:12px}.quick-heading{padding:14px}.quick-category{padding:12px;min-height:110px}.quick-category strong{font-size:1.05rem}.quick-category span{font-size:.9rem}
+ .quick-session{padding:12px}.quick-studio,.model-entry{padding:12px}.quick-task-reference{font-size:.95rem}
+ #panel-plan .essay-plan-card > .card-body{padding:12px}#panel-plan .essay-plan-stage{padding:12px}#panel-plan .essay-plan-fields textarea{height:84px;min-height:84px}
+ #panel-review .review-performance-card .perf-card .perf-label{font-size:.68rem}#panel-review .review-performance-card .perf-card .perf-value{font-size:1.1rem}#panel-review .review-performance-card .perf-grade-card .perf-value{font-size:.9rem}
+ #panel-preview > .card > .card-body{padding:12px}#panel-preview #essayPreview{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){.quick-category{transition:none}}
+}
 </style></head>
 <body>
 
@@ -860,10 +969,10 @@ textarea:focus,input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 
   <!-- ========== TAB: TASK ========== -->
   <div class="tab-panel active" id="panel-task">
     <section id="quickPracticeHome" class="quick-home" aria-labelledby="quickTitle">
-  <div class="quick-heading"><div><span class="quick-kicker">CAMBRIDGE IGCSE ESL 0511 · EXERCISE 6</span><h2 id="quickTitle">Essay practice</h2><p>Reinforce your classroom learning with short, focused activities.</p></div></div>
+  <div class="quick-heading"><div><span class="quick-kicker">CAMBRIDGE IGCSE ESL 0511 · EXERCISE 6</span><h2 id="quickTitle">Essay practice</h2><p>Practise the skills. Build a stronger essay.</p></div></div>
   <div id="quickCategories" class="quick-grid"></div>
   <div class="quick-studio"><div><strong>Writing Studio</strong><p>Plan, draft and improve a complete essay.</p></div><button type="button" class="btn btn-primary" onclick="openEssayStudio('practice')">Practise an essay</button><button type="button" class="btn btn-outline" onclick="openEssayStudio('exam')">Exam practice</button></div>
-  <div class="model-entry"><div><strong>Annotated model essays</strong><p>Compare two complete responses and explore how each paragraph works.</p></div><button type="button" class="btn btn-outline" id="modelOpen" aria-expanded="false" aria-controls="modelSection" onclick="toggleEssayModels()">View examples</button></div>
+  <div class="model-entry"><div><strong>Annotated model essays</strong><p>Two complete essays with paragraph-by-paragraph annotations.</p></div><button type="button" class="btn btn-outline" id="modelOpen" aria-expanded="false" aria-controls="modelSection" onclick="toggleEssayModels()">View examples</button></div>
   <section id="modelSection" class="model-section" hidden aria-label="Annotated model essays">
     <div class="model-toolbar"><div id="modelChoices" class="model-choices" aria-label="Choose model essay"></div><button type="button" id="modelAnnotations" class="btn btn-outline" aria-pressed="true" onclick="toggleModelAnnotations()">Hide annotations</button></div>
     <div id="modelContent"></div>
@@ -879,7 +988,7 @@ textarea:focus,input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 
           <button type="button" class="btn btn-primary" id="practiceLoadButton" onclick="loadPracticeQuestion()" disabled aria-disabled="true">Use this question</button>
         </div>
         <div class="practice-preview" id="practicePreview" hidden></div>
-        <p class="practice-note">These are original practice questions written in the style of Cambridge IGCSE 0511 Exercise 6 (120&ndash;160 words). They are not official Cambridge past-paper questions. Every task is an <strong>essay</strong>: write an introduction, developed paragraphs and a conclusion, even when the question mentions a magazine, newspaper or website.</p>
+        <p class="practice-note">Original Exercise 6-style practice · 120&ndash;160 words · Not official past-paper questions. Write an <strong>essay</strong>, whatever the publication mentioned in the task.</p>
       </div>
     </div>
     <div class="teacher-task-note" id="teacherTaskNote" role="note" hidden>
@@ -923,7 +1032,7 @@ textarea:focus,input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 
     <div class="card essay-plan-card">
       <div class="card-header"><div class="card-header-left"><div class="accent-bar"></div><h3>Essay Planning</h3></div></div>
       <div class="card-body">
-        <p class="essay-plan-intro">Build your argument in four short steps. Use notes and key ideas — full sentences are not necessary yet.</p>
+        <p class="essay-plan-intro">Plan in four steps. Use short notes, not full sentences.</p>
 
         <div class="essay-plan-stages">
           <section class="essay-plan-stage" aria-label="Step 1: Understand the task">
@@ -1097,7 +1206,7 @@ textarea:focus,input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 
         </div>
       </div>
     </div>
-    <p class="review-estimate-note">These are basic writing observations, not an assessment of Cambridge quality. Your teacher can evaluate relevance, development and language.</p>
+    <p class="review-estimate-note">Writing observations only — not Cambridge marks. Your teacher assesses writing quality.</p>
 
     <!-- AI student feedback (Hub module; Practice Mode only) -->
     <div id="studentFeedbackHost" class="essay-feedback-host" hidden></div>
