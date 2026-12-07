@@ -41,3 +41,20 @@ test('planning changes with question type and shows question while drafting', as
   await page.evaluate(()=>{state.studyMode='exam';updateModeUI();});
   await expect(page.locator('#quickPracticeHome')).toBeHidden();
 });
+
+test('annotated models are optional, within word range and hidden in exam mode', async ({page})=>{
+  await page.goto('http://127.0.0.1:4173/essay-app.html');
+  await expect(page.locator('#modelSection')).toBeHidden();
+  await page.locator('#modelOpen').click();
+  await expect(page.locator('.model-annotation')).toHaveCount(4);
+  await expect(page.locator('#modelContent')).toContainText('129 words');
+  await page.getByRole('button',{name:'One-sided essay',exact:true}).click();
+  await expect(page.locator('#modelContent')).toContainText('127 words');
+  await expect(page.locator('.model-paragraph')).toHaveCount(4);
+  await page.locator('#modelAnnotations').click();
+  await expect(page.locator('.model-annotation')).toHaveCount(0);
+  await expect(page.locator('.model-paragraph')).toHaveCount(4);
+  await page.locator('#btnExamMode').click();
+  await expect(page.locator('#modelSection')).toBeHidden();
+  await expect(page.locator('#quickPracticeHome')).toBeHidden();
+});
