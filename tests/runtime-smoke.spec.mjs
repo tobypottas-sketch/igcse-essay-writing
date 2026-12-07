@@ -58,3 +58,21 @@ test('annotated models are optional, within word range and hidden in exam mode',
   await expect(page.locator('#modelSection')).toBeHidden();
   await expect(page.locator('#quickPracticeHome')).toBeHidden();
 });
+
+test('academic palette, compact planning and mobile containment', async ({page})=>{
+  await page.setViewportSize({width:1280,height:800});
+  await page.goto('http://127.0.0.1:4173/essay-app.html');
+  const colours=await page.locator('.quick-category').evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).borderTopColor));
+  expect(new Set(colours).size).toBe(5);
+  await page.locator('.quick-category').first().click();
+  await expect(page.locator('#quickSession button').last()).toBeDisabled();
+  await page.locator('[data-tab="plan"]').click();
+  const stages=await page.locator('.essay-plan-stage-number').evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).backgroundColor));
+  expect(new Set(stages).size).toBe(4);
+  expect(await page.locator('#planQ1').evaluate(n=>n.getBoundingClientRect().height)).toBeLessThan(100);
+  await page.setViewportSize({width:390,height:844});
+  for(const tab of ['task','plan','draft','review','preview','drafts']){
+    await page.locator('[data-tab="'+tab+'"]').click();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(392);
+  }
+});
