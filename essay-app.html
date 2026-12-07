@@ -908,7 +908,46 @@ body{background:#edf3f5;color:var(--essay-navy)}
 }
 @media(prefers-reduced-motion:reduce){.quick-category{transition:none}}
 }
-</style></head>
+</style><style id="writing-studio-shared-banner">
+/* Writing Studio shared banner contract v1 — identical across repositories. */
+@media screen {
+.studio-banner{box-sizing:border-box;display:grid;grid-template-columns:174px minmax(0,1fr) minmax(0,auto);gap:20px;align-items:center;padding:20px 24px;min-height:142px;background:linear-gradient(110deg,#fff 5%,#f4fbfa 65%,#e8f7f4);border:1px solid #bfdedc;border-radius:20px;box-shadow:0 8px 24px #193a500b;color:#18364c;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.studio-banner .studio-logo{width:174px;height:80px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #c9dfe2;border-radius:13px;padding:10px;box-sizing:border-box}
+.studio-banner .studio-logo img{display:block;width:100%;max-height:100%;object-fit:contain}
+.studio-banner .studio-title{min-width:0}
+.studio-banner .studio-eyebrow{display:block;color:#096e72;font-weight:800;font-size:.74rem;line-height:1.4;letter-spacing:.07em;margin:0 0 5px}
+.studio-banner .studio-title h1{font-size:clamp(1.65rem,2.5vw,2.25rem);font-weight:850;letter-spacing:-.035em;line-height:1.15;margin:0;color:#18364c}
+.studio-banner .studio-subtitle{font-size:.95rem;color:#40586a;line-height:1.45;margin:7px 0 0}
+.studio-banner .studio-actions{min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.studio-banner .studio-action-row{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px;min-width:0}
+.studio-banner .studio-chip,.studio-banner .studio-back,.studio-banner .studio-control{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;box-sizing:border-box;padding:8px 12px;border:1px solid #bdd8dc;border-radius:10px;background:#fff;color:#096e72;font-family:inherit;font-weight:750;font-size:.85rem;line-height:1.25;text-decoration:none;white-space:normal;text-align:center}
+.studio-banner .studio-chip{background:#eaf6f4;color:#245f63}
+.studio-banner .studio-back:hover,.studio-banner .studio-control:hover{background:#edf7f6}
+.studio-banner .studio-control.active,.studio-banner .studio-primary{background:#183f57;color:#fff;border-color:#183f57}
+.studio-banner .studio-control.active:hover,.studio-banner .studio-primary:hover{background:#226187;color:#fff}
+.studio-banner .studio-status{font-size:.82rem;color:#506b79;line-height:1.3}
+.studio-banner [hidden]{display:none!important}
+.studio-banner :is(button,a):focus-visible{outline:3px solid #226187;outline-offset:2px}
+@media(max-width:1100px){
+ .studio-banner{grid-template-columns:150px minmax(0,1fr);gap:13px 18px;padding:17px 20px}
+ .studio-banner .studio-logo{width:150px;height:72px}
+ .studio-banner .studio-actions{grid-column:2;align-items:flex-start}
+ .studio-banner .studio-action-row{justify-content:flex-start}
+}
+@media(max-width:620px){
+ .studio-banner{grid-template-columns:104px minmax(0,1fr);padding:13px;gap:10px;border-radius:15px}
+ .studio-banner .studio-logo{width:104px;height:62px;padding:6px}
+ .studio-banner .studio-eyebrow{font-size:.66rem}
+ .studio-banner .studio-title h1{font-size:1.32rem}
+ .studio-banner .studio-subtitle{font-size:.85rem;margin-top:5px}
+ .studio-banner .studio-actions{grid-column:1/-1}
+ .studio-banner .studio-action-row{gap:6px;width:100%}
+ .studio-banner .studio-chip,.studio-banner .studio-back,.studio-banner .studio-control{font-size:.79rem;min-height:40px;padding:7px 9px}
+}
+}
+
+@media screen{.app-header:has(.studio-banner){background:transparent;border:0;box-shadow:none;border-radius:0;max-width:1420px;margin:10px auto 14px;padding:0}.app-header:has(.studio-banner)::before,.app-header:has(.studio-banner)::after{display:none}.header-top.studio-banner{margin:0 20px 12px}.studio-banner .header-right{display:flex;grid-template-columns:none;justify-items:initial}.studio-banner .study-mode-toggle{min-width:0;display:flex;gap:3px;border:1px solid #bdd8dc;border-radius:10px;padding:3px;background:#fff}.studio-banner .study-mode-toggle .btn-mode{min-height:32px;padding:6px 10px;font-size:.85rem}.studio-banner .header-badge{display:inline-flex}.studio-banner .autosave-indicator{font-size:.82rem}.studio-banner .hub-return-link{margin:0}.app-header:has(.studio-banner) .tab-nav{margin:0 20px 12px}@media(max-width:720px){.header-top.studio-banner,.app-header:has(.studio-banner) .tab-nav{margin-left:10px;margin-right:10px}}}</style>
+</head>
 <body>
 
 
@@ -924,25 +963,17 @@ body{background:#edf3f5;color:var(--essay-navy)}
 
 <!-- ===== HEADER ===== -->
 <header class="app-header">
-  <div class="header-top">
-    <div class="header-brand">
-      <div class="header-logo"><img src="https://tobypottas-sketch.github.io/igcse-reading/cambridge-english-header.png" alt="Cambridge English"></div>
-      <div class="header-titles">
-        <h1>IGCSE 0511 Essay Writer Dashboard</h1>
-        <div class="subtitle">English as a Second Language &mdash; Essay Practice Tool</div>
-      </div>
-    </div>
-    <div class="header-right">
-      <a class="hub-return-link" href="https://tobypottas-sketch.github.io/igcse-self-study-hub/" target="_top" rel="noopener">← Back to Hub</a>
-      <span class="header-badge">Cambridge IGCSE 0511</span>
-      <span class="autosave-indicator no-print" title="Autosave status"><span class="autosave-dot saved" id="autosaveDot"></span><span id="autosaveLabel" style="font-size:0.7rem;opacity:0.8;">Saved</span></span>
-      <div class="study-mode-toggle no-print" id="studyModeToggle" aria-label="Study mode">
+  <div class="header-top studio-banner">
+ <div class="studio-logo"><img src="https://tobypottas-sketch.github.io/igcse-self-study-hub/assets/cambridge-assessment-english.webp" alt="Cambridge English"></div>
+ <div class="studio-title"><span class="studio-eyebrow">CAMBRIDGE IGCSE ESL 0511 · EXERCISE 6</span><h1>Essay Writing Studio</h1><p class="studio-subtitle">Plan, write and improve a clear, balanced argument.</p></div>
+ <div class="header-right studio-actions">
+ <div class="studio-action-row"><a class="hub-return-link studio-back" href="https://tobypottas-sketch.github.io/igcse-self-study-hub/" target="_top" rel="noopener">← Back to Hub</a><span class="header-badge studio-chip">120–160 words</span></div>
+ <div class="studio-action-row"><div class="study-mode-toggle no-print" id="studyModeToggle" aria-label="Study mode">
         <button class="btn-mode active" id="btnPracticeMode" onclick="setStudyMode('practice')">Practice</button>
         <button class="btn-mode" id="btnExamMode" onclick="setStudyMode('exam')">Exam</button>
-      </div>
-      <button class="btn-mode" id="btnTeacherToggle" onclick="toggleTeacherMode()" style="display:none;">Teacher Mode</button>
-    </div>
-  </div>
+      </div><button class="btn-mode studio-control" id="btnTeacherToggle" onclick="toggleTeacherMode()" style="display:none;">Teacher Mode</button><span class="autosave-indicator no-print" title="Autosave status"><span class="autosave-dot saved" id="autosaveDot"></span><span id="autosaveLabel" style="font-size:0.7rem;opacity:0.8;">Saved</span></span></div>
+ </div>
+ </div>
   <nav class="tab-nav" id="tabNav">
     <button class="tab-btn active" data-tab="task" onclick="switchTab('task')">Task</button>
     <button class="tab-btn" data-tab="plan" onclick="switchTab('plan')">Plan</button>
