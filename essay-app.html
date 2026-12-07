@@ -761,7 +761,45 @@ textarea:focus,input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 
 @media(max-width:540px){.practice-picker__row .btn{width:100%}.practice-combo{flex-basis:100%}}
 </style>
 <link rel="stylesheet" href="essay-suite-polish.css">
-</head>
+<style>
+.quick-home{margin:0 0 18px;padding:18px;background:#fff;border:1px solid #dce5e9;border-radius:14px}
+.quick-home[hidden],.quick-session[hidden],.quick-task-reference[hidden],.model-section[hidden]{display:none!important}
+.quick-kicker{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#476779}
+.quick-heading h2{font-size:1.55rem;color:#17394a;margin:3px 0}
+.quick-heading p,.quick-studio p{color:#526a77;font-size:.88rem}
+.quick-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:14px 0}
+.quick-category,.quick-option{font:inherit;text-align:left;background:#f7fafb;border:1px solid #cbdce3;border-radius:9px;color:#183d4c;padding:12px;cursor:pointer}
+.quick-category{display:flex;flex-direction:column;gap:5px;min-height:108px}
+.quick-category span,.quick-category small{font-size:.78rem;color:#486474}
+.quick-category small{margin-top:auto;font-weight:700}
+.quick-category:hover,.quick-option:hover:not(:disabled){border-color:#297987;background:#edf6f7}
+.quick-category:focus-visible,.quick-option:focus-visible{outline:3px solid #297987;outline-offset:2px}
+.quick-studio{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #dce5e9;padding-top:12px}
+.quick-studio>div{flex:1;min-width:180px}
+.quick-session{margin-top:16px;border-top:1px solid #dce5e9;padding-top:14px;scroll-margin-top:150px}
+.quick-prompt{font-weight:600;margin:8px 0}
+.quick-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quick-option:disabled{cursor:default;opacity:1}
+.quick-correct{border-color:#24765b!important;background:#e8f5ee!important}
+.quick-incorrect{border-color:#ad5448!important;background:#fff0ed!important}
+.quick-feedback{margin:10px 0;color:#284d5b}
+.quick-task-reference{background:#f1f6f8;border:1px solid #d3e2e8;border-radius:9px;padding:10px 13px;margin-bottom:12px;color:#25495a;font-size:.88rem}
+.quick-task-reference strong{font-size:.77rem}.quick-task-reference p{white-space:pre-wrap;margin:3px 0}
+.quick-task-reference summary{cursor:pointer;font-weight:600}
+#practicePicker{scroll-margin-top:150px}
+.model-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #dce5e9;margin-top:12px;padding-top:12px}
+.model-entry p,.model-note{font-size:.8rem;color:#526a77}
+.model-section{margin-top:12px;padding:14px;border:1px solid #dce5e9;border-radius:10px;background:#f8fafb;scroll-margin-top:150px}
+.model-toolbar,.model-choices{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.model-toolbar{justify-content:space-between;margin-bottom:12px}
+.model-choices [aria-pressed="true"]{background:#176b78;color:white;border-color:#176b78}
+.model-paragraph{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid #dce5e9}
+.model-paragraph.model-clean{grid-template-columns:1fr}.model-paragraph p{font-size:.95rem;line-height:1.65}
+.model-annotation{border-left:3px solid #398478;padding-left:10px;color:#375b65}.model-annotation strong{font-size:.78rem}.model-annotation p{font-size:.82rem}
+.model-section details{margin:8px 0;font-size:.85rem}.model-section summary{cursor:pointer;font-weight:600}.model-section>.model-note{margin-top:10px}
+@media(max-width:650px){.model-paragraph{grid-template-columns:1fr;gap:8px}.model-section{padding:10px}}
+@media(max-width:900px){.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:550px){.quick-grid,.quick-options{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-options{grid-template-columns:1fr}.quick-home{padding:12px}.quick-studio>div{flex-basis:100%}}
+</style></head>
 <body>
 
 
@@ -821,7 +859,19 @@ textarea:focus,input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 
 
   <!-- ========== TAB: TASK ========== -->
   <div class="tab-panel active" id="panel-task">
-    <div class="card practice-picker" id="practicePicker">
+    <section id="quickPracticeHome" class="quick-home" aria-labelledby="quickTitle">
+  <div class="quick-heading"><div><span class="quick-kicker">CAMBRIDGE IGCSE ESL 0511 · EXERCISE 6</span><h2 id="quickTitle">Essay practice</h2><p>Reinforce your classroom learning with short, focused activities.</p></div></div>
+  <div id="quickCategories" class="quick-grid"></div>
+  <div class="quick-studio"><div><strong>Writing Studio</strong><p>Plan, draft and improve a complete essay.</p></div><button type="button" class="btn btn-primary" onclick="openEssayStudio('practice')">Practise an essay</button><button type="button" class="btn btn-outline" onclick="openEssayStudio('exam')">Exam practice</button></div>
+  <div class="model-entry"><div><strong>Annotated model essays</strong><p>Compare two complete responses and explore how each paragraph works.</p></div><button type="button" class="btn btn-outline" id="modelOpen" aria-expanded="false" aria-controls="modelSection" onclick="toggleEssayModels()">View examples</button></div>
+  <section id="modelSection" class="model-section" hidden aria-label="Annotated model essays">
+    <div class="model-toolbar"><div id="modelChoices" class="model-choices" aria-label="Choose model essay"></div><button type="button" id="modelAnnotations" class="btn btn-outline" aria-pressed="true" onclick="toggleModelAnnotations()">Hide annotations</button></div>
+    <div id="modelContent"></div>
+    <p class="model-note">Original illustrative responses, not official Cambridge scripts or awarded marks. Use them to notice effective techniques, not to memorise or copy.</p>
+  </section>
+  <section id="quickSession" class="quick-session" hidden aria-label="Quick practice activity"></section>
+</section>
+<div class="card practice-picker" id="practicePicker">
       <div class="card-body">
         <label id="practiceChooseLabel" for="practiceSelect">Choose a practice question</label>
         <div class="practice-picker__row">
@@ -869,6 +919,7 @@ textarea:focus,input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 
 
   <!-- ========== TAB: PLAN ========== -->
   <div class="tab-panel" id="panel-plan">
+    <div id="planTaskReference" class="quick-task-reference" hidden></div>
     <div class="card essay-plan-card">
       <div class="card-header"><div class="card-header-left"><div class="accent-bar"></div><h3>Essay Planning</h3></div></div>
       <div class="card-body">
@@ -903,14 +954,14 @@ textarea:focus,input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 
             </div>
           </section>
           <section class="essay-plan-stage" aria-label="Step 3: Consider another view">
-            <div class="essay-plan-stage-heading"><span class="essay-plan-stage-number">03</span><div><h4>Consider another view</h4><p>Explore the opposite view and your response.</p></div></div>
+            <div class="essay-plan-stage-heading"><span class="essay-plan-stage-number">03</span><div><h4 id="planStage3Title">Consider another view</h4><p id="planStage3Description">Explore the opposite view and your response.</p></div></div>
             <div class="essay-plan-fields">
         <div class="form-row">
-          <label for="planQ5">What is the opposite point of view?</label>
+          <label id="planQ5Label" for="planQ5">What is the opposite point of view?</label>
           <textarea id="planQ5" rows="2" oninput="onPlanInput()" placeholder="What would someone who disagrees say?"></textarea>
         </div>
         <div class="form-row">
-          <label for="planQ6">How will you respond to that opposite view?</label>
+          <label id="planQ6Label" for="planQ6">How will you respond to that opposite view?</label>
           <textarea id="planQ6" rows="2" oninput="onPlanInput()" placeholder="Do you accept part of it? Argue against it?"></textarea>
         </div>
             </div>
@@ -943,6 +994,7 @@ textarea:focus,input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 
 
   <!-- ========== TAB: DRAFT ========== -->
   <div class="tab-panel" id="panel-draft">
+    <div id="draftTaskReference" class="quick-task-reference" hidden></div>
     <!-- Word count meter -->
     <div class="wc-meter no-print" id="wcMeter">
       <div style="display:flex;justify-content:space-between;align-items:baseline;">
@@ -1378,6 +1430,7 @@ function initialiseApp() {
   if (appInitialised || !domReady) return;
   appInitialised = true;
   populatePracticeSelect();
+  renderQuickCategories();
   loadState();
   const sharedTaskLoaded = applySharedTaskFromUrl();
   applySettings();
@@ -1834,6 +1887,26 @@ function applyTaskDisplay() {
   else if (s.argType === 'one-sided') a2t.textContent = 'Main Argument 2';
   else a2t.textContent = 'Main Argument 2 / Counterargument';
 
+  syncQuickPracticeHome();
+  const one = s.argType === 'one-sided', either = s.argType === 'either';
+  document.getElementById('planStage3Title').textContent = one ? 'Develop another argument' : either ? 'Develop your second paragraph' : 'Consider another view';
+  document.getElementById('planStage3Description').textContent = one ? 'Choose a distinct supporting reason and develop it.' : either ? 'Choose another supporting point or consider a different view.' : 'Explore the alternative view and its implications.';
+  document.getElementById('planQ5Label').textContent = one ? 'What is another reason for your position?' : either ? 'What is your second point or alternative viewpoint?' : 'What is the opposite point of view?';
+  document.getElementById('planQ6Label').textContent = one ? 'What example or explanation supports this reason?' : either ? 'How will you explain or support this point?' : 'How will you respond to or evaluate that viewpoint?';
+  document.getElementById('planQ5').placeholder = one ? 'A different supporting reason...' : either ? 'Another point or alternative view...' : 'What would someone who disagrees say?';
+  document.getElementById('planQ6').placeholder = one || either ? 'A specific example or explanation...' : 'Explain or evaluate the alternative view...';
+  for (const id of ['planTaskReference','draftTaskReference']) {
+    const ref = document.getElementById(id);
+    ref.hidden = !hasEssayQuestion;
+    ref.replaceChildren();
+    if (hasEssayQuestion) {
+      const label = document.createElement('strong'); label.textContent = 'Your task · ' + s.wordMin + '–' + s.wordMax + ' words';
+      const q = document.createElement('p'); q.textContent = s.essayQuestion;
+      ref.append(label,q);
+      if (s.promptIdeas) { const details = document.createElement('details'); const summary = document.createElement('summary'); summary.textContent = 'Task prompts'; const p = document.createElement('p'); p.textContent = s.promptIdeas; details.append(summary,p); ref.append(details); }
+    }
+  }
+
   // Print title
   document.getElementById('printQuestion').textContent = s.essayQuestion || '';
 }
@@ -2104,6 +2177,7 @@ function updateModeUI() {
   if (newBtn) newBtn.style.display = locked ? '' : 'none';
   updateDraftClearControls();
   syncPracticePicker(false);
+  syncQuickPracticeHome();
   if (exam) resetEssayFeedback();
   syncFeedbackHost();
 }
@@ -3087,6 +3161,83 @@ function doClearAnalytics() {
   renderAnalytics();
   closeModal();
   showToast('Analytics cleared');
+}
+
+
+const QUICK_BANK = [["Structure","Which opening directly establishes a position on daily PE?","I am writing about the topic of PE.","Daily PE should be compulsory because it supports students’ health.","There are many interesting things about PE.","Let me tell you about my PE lesson.",1,"A clear position answers the issue rather than merely announcing the topic."],["Structure","Which conclusion follows an argument that uniforms reduce pressure but limit choice?","Uniforms should be retained because reducing social pressure outweighs the loss of choice.","Uniforms are expensive, and school lunches should be cheaper.","Some people like uniforms and some people do not.","Uniforms are clothes that students wear.",0,"The judgement weighs the two points without introducing a new topic."],["Structure","For a one-sided essay supporting volunteering, which second paragraph is most useful after a paragraph about gaining skills?","Repeat the benefits of gaining skills.","Describe the history of volunteering.","Explain how volunteering strengthens local communities.","Introduce a different topic about exams.",2,"A second distinct supporting argument develops the same position."],["Structure","Which sequence is most coherent for an essay comparing online and classroom lessons?","Conclusion → benefits → introduction → drawbacks","Benefits → conclusion → drawbacks → introduction","Introduction → conclusion → benefits → drawbacks","Introduction → benefits → drawbacks → judgement",3,"Introduce the issue, develop the viewpoints, then reach a judgement."],["Structure","Which introduction best fits a balanced essay about weekend homework?","Weekend homework has benefits and drawbacks for students, and both deserve consideration.","Weekend homework is pointless and nobody should defend it.","My weekend was very busy last Saturday.","Homework is an activity that teachers give to students.",0,"It frames the issue and allows both sides to be considered."],["Structure","Which sentence belongs in a conclusion rather than a new body paragraph?","A further benefit is that cycling reduces traffic.","For example, students could share bicycles.","Overall, the health benefits of cycling outweigh the practical difficulties.","One drawback is the cost of equipment.",2,"It synthesises earlier arguments into an overall judgement."],["Arguments","Which sentence best develops the point that school clubs build confidence?","School clubs are enjoyable and interesting.","Regular performances give shy students opportunities to speak in front of others.","Confidence is a very important thing.","There are many different school clubs.",1,"The specific mechanism explains how confidence can grow."],["Arguments","Which example supports the claim that public transport reduces congestion?","Buses often have different colours.","Public transport is used in many countries.","A full bus can carry passengers who might otherwise travel in separate cars.","Some people prefer travelling by car.",2,"The example shows how fewer individual vehicles may be needed."],["Arguments","Which revision explains why weekend rest helps learning?","Rest is good because it is beneficial.","Students should rest, and homework exists.","Rest is important for many reasons.","Rest gives students time to recover, making it easier to concentrate on Monday.",3,"It links recovery to a specific educational benefit."],["Arguments","Which response fairly evaluates the claim that phones distract students?","Although phones can distract students, restricted use for research could preserve their educational benefits.","Phones are useful, so distractions do not matter.","People who dislike phones are wrong.","Phones distract students, but phones are phones.",0,"It acknowledges the concern and proposes a relevant condition."],["Arguments","Which detail supports the claim that part-time jobs develop responsibility?","Many jobs have different uniforms.","Working regular shifts requires students to arrive on time and meet commitments.","Part-time work is a popular subject.","Some jobs pay more than others.",1,"The detail illustrates the responsibilities involved."],["Arguments","Which second sentence develops rather than repeats the first: ‘Learning languages opens career opportunities.’","Learning languages is useful for careers.","Languages are taught at many schools.","Employers working with overseas customers may need staff who can communicate in several languages.","A career is a type of job.",2,"It explains a concrete employment situation."],["Register","Which sentence is most suitable for an essay about homework?","Homework is super annoying.","I reckon homework is rubbish.","Homework is, like, a total waste.","Excessive homework may reduce students’ opportunities to relax.",3,"Measured, precise language suits an essay audience."],["Register","Which revision preserves the meaning of ‘Kids can get loads of help online’?","Students can access considerable support online.","Children must receive all their education online.","Students rarely receive help online.","Online support is always better than classroom teaching.",0,"It preserves the original meaning while improving register."],["Register","Which sentence expresses a cautious argument about phones?","Phones definitely ruin every lesson.","Phones can disrupt concentration when used for unrelated activities.","Phones are literally the worst thing ever.","Everybody knows phones are terrible.",1,"It avoids unsupported absolute claims and states a condition."],["Register","Which replacement for ‘good stuff’ fits an essay on volunteering?","Nice things","Lots of stuff","Valuable practical experience","Really cool opportunities",2,"The precise noun phrase identifies a specific benefit."],["Register","Which sentence is appropriate for an essay addressed to a headteacher?","Hey, you should totally change the timetable.","You know what would be awesome?","I hope you're having a nice day!","A later start may improve students’ concentration.",3,"It focuses on the issue in a suitable register."],["Register","Which rewrite preserves ‘Some students find uniforms uncomfortable’?","Some students experience discomfort when wearing uniforms.","Uniforms are unbearable for all students.","Students never like school uniforms.","Uniforms should be banned immediately.",0,"It maintains the limited scope of the original claim."],["Cohesion","Choose the most logical connector: ‘Cycling is inexpensive. ___, it can improve physical fitness.’","However","In addition","As a result of","For instance",1,"The second sentence adds another benefit."],["Cohesion","Choose the connector: ‘Online lessons are flexible. ___, some students struggle to concentrate at home.’","Therefore","Similarly","However","For example",2,"The second sentence contrasts with the first."],["Cohesion","Choose the connector: ‘The school introduced more recycling bins. ___, students found it easier to separate waste.’","Nevertheless","In contrast","On the other hand","As a result",3,"The second sentence describes a consequence."],["Cohesion","Which sentence links most clearly to ‘Uniforms can reduce social pressure’?","This is because students are less likely to compare expensive brands.","In addition, uniforms are a type of clothing.","However, social pressure can be social.","For example, some schools teach maths.",0,"‘This’ refers to the previous claim and introduces its reason."],["Cohesion","Which connector introduces a specific illustration of healthy school meals?","Nevertheless","For example","In conclusion","On the other hand",1,"An example illustrates the general point."],["Cohesion","Which revision avoids mechanical linking?","Firstly, exercise is useful. Secondly, exercise is healthy. Thirdly, exercise is good.","Exercise is beneficial. Moreover, furthermore, it is healthy.","Regular exercise improves fitness and can also help students manage stress.","However, exercise is useful, therefore exercise is healthy.",2,"The relationship is expressed naturally without unnecessary connectors."],["Editing","Which correction fixes agreement: ‘Regular exercise help students concentrate’?","Regular exercise helping students concentrate.","Regular exercise helped students concentrates.","Regular exercise help student concentrate.","Regular exercise helps students concentrate.",3,"The singular subject takes ‘helps’."],["Editing","Which sentence correctly uses although?","Although online lessons are flexible, some students prefer classrooms.","Although online lessons are flexible, but some students prefer classrooms.","Although online lessons flexible, some students prefer classrooms.","Although online lessons are flexible some students prefers classrooms.",0,"Although introduces a subordinate clause; no additional ‘but’ is needed."],["Editing","Which revision removes repetition without losing meaning?","Students gain skills. Students gain useful skills.","Volunteering enables students to develop useful skills.","Volunteering is useful, beneficial and good.","Students volunteer because volunteering is volunteering.",1,"It combines the repeated idea into one precise sentence."],["Editing","Which correction fixes the comma splice? ‘Phones can be useful, they can also distract students.’","Phones can be useful they can also distract students.","Phones can be useful, also distract students.","Phones can be useful, but they can also distract students.","Phones can be useful, they also can distract students.",2,"A coordinating conjunction correctly joins the two independent clauses."],["Editing","Which revision avoids introducing a new argument in the conclusion?","Overall, uniforms are useful. Schools should also change lunch menus.","Overall, uniforms help students, and sports facilities need improving.","Overall, uniforms are useful because of a new reason not discussed above.","Overall, the reduction in social pressure outweighs the limitations on choice.",3,"It returns to the stated arguments and weighs them."],["Editing","Which sentence uses parallel structure accurately?","School clubs help students develop skills, make friends and build confidence.","School clubs help students developing skills, make friends and building confidence.","School clubs help students develop skills, making friends and to build confidence.","School clubs help students to develop skills, friends and building confidence.",0,"The three verbs use the same grammatical form."]];
+const QUICK_CATEGORIES = [['Structure','Organise an essay logically'],['Arguments','Develop reasons and examples'],['Register','Choose precise, appropriate language'],['Cohesion','Connect ideas naturally'],['Editing','Improve clarity and accuracy']];
+const ESSAY_MODELS = [{"type":"Balanced essay","title":"Homework at weekends","task":"weekend-homework","paragraphs":[["Introduction","Whether schools should set homework at weekends is a matter of debate. Although regular practice can support learning, students also need time away from schoolwork.","Introduces the issue and acknowledges both perspectives without copying the question."],["Body paragraph 1","On the one hand, weekend homework can help students consolidate their learning. For example, reviewing difficult mathematical problems before Monday may prevent students from forgetting important methods. It can also encourage them to manage their time independently.","Presents a benefit, explains it through a specific example and adds a related point."],["Body paragraph 2","On the other hand, students need sufficient time to rest and pursue other interests. Those who spend their weekends completing assignments may have fewer opportunities to exercise or see their families. As a result, they could return to school feeling tired rather than refreshed.","Develops the alternative viewpoint and links the example to a consequence."],["Conclusion","Overall, I believe that schools should normally avoid setting weekend homework, as the benefits of a proper break outweigh those of additional practice.","Weighs the two sides and gives a clear judgement without introducing another argument."]]},{"type":"One-sided essay","title":"Phones in lessons","task":"phones-lessons","paragraphs":[["Introduction","Mobile phones are often regarded as a distraction in the classroom. However, I believe students should be allowed to use them for educational purposes under teacher supervision.","Acknowledges the issue and states a qualified position."],["Body paragraph 1","One advantage is that phones provide immediate access to information. For instance, language learners can check the meaning of unfamiliar words without interrupting a lesson. This helps them work more independently and understand challenging texts.","Develops the first reason with an example and explains its educational benefit."],["Body paragraph 2","Another benefit is that mobile devices can make classroom activities more interactive. Students could use online quizzes to check their understanding and receive immediate results. Teachers would then be able to identify common difficulties and provide more targeted support.","Adds a distinct supporting reason rather than repeating the first. The example explains how both students and teachers benefit."],["Conclusion","In my view, carefully controlled phone use can improve learning. Schools should therefore permit educational use while maintaining clear rules about when devices may be used.","Restates the position and reinforces the condition introduced at the beginning."]]}];
+let modelIndex=0, modelAnnotations=true;
+function toggleEssayModels(){
+  const section=document.getElementById('modelSection');
+  if(document.getElementById('quickPracticeHome').hidden)return;
+  section.hidden=!section.hidden;
+  const button=document.getElementById('modelOpen');button.setAttribute('aria-expanded',String(!section.hidden));button.textContent=section.hidden?'View examples':'Close examples';
+  if(!section.hidden){renderEssayModel();section.scrollIntoView({block:'start'});}
+}
+function toggleModelAnnotations(){modelAnnotations=!modelAnnotations;renderEssayModel();}
+function renderEssayModel(){
+  const choices=document.getElementById('modelChoices'),host=document.getElementById('modelContent'),model=ESSAY_MODELS[modelIndex];
+  choices.replaceChildren();host.replaceChildren();
+  ESSAY_MODELS.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.className='btn btn-outline';b.textContent=m.type;b.setAttribute('aria-pressed',String(i===modelIndex));b.onclick=()=>{modelIndex=i;renderEssayModel();choices.children[i].focus();};choices.append(b);});
+  const toggle=document.getElementById('modelAnnotations');toggle.setAttribute('aria-pressed',String(modelAnnotations));toggle.textContent=modelAnnotations?'Hide annotations':'Show annotations';
+  const task=practiceItem(model.task);
+  const title=document.createElement('h3');title.textContent=model.title;host.append(title);
+  const count=document.createElement('p');count.className='model-note';count.textContent=countWords(model.paragraphs.map(p=>p[1]).join(' '))+' words · '+model.type+' · Original model';host.append(count);
+  const details=document.createElement('details'),summary=document.createElement('summary'),question=document.createElement('p');summary.textContent='View practice question';question.textContent=task.question;details.append(summary,question);host.append(details);
+  for(const [label,paragraph,note] of model.paragraphs){const row=document.createElement('div');row.className='model-paragraph'+(modelAnnotations?'':' model-clean');const text=document.createElement('div');const p=document.createElement('p');p.textContent=paragraph;text.append(p);row.append(text);if(modelAnnotations){const aside=document.createElement('div');aside.className='model-annotation';const h=document.createElement('strong');h.textContent=label;const n=document.createElement('p');n.textContent=note;aside.append(h,n);row.append(aside);}host.append(row);}
+}
+let quickRun = null;
+function syncQuickPracticeHome() {
+  const home = document.getElementById('quickPracticeHome');
+  if (!home) return;
+  home.hidden = state.studyMode === 'exam' || Boolean(state.controlledTaskId || state.sharedTaskKey && !state.bankTaskId) || state.teacherMode;
+  if (home.hidden) { quickRun = null; document.getElementById('quickSession').hidden = true; document.getElementById('modelSection').hidden=true; const b=document.getElementById('modelOpen');b.setAttribute('aria-expanded','false');b.textContent='View examples'; }
+}
+function renderQuickCategories() {
+  const grid = document.getElementById('quickCategories');
+  grid.replaceChildren();
+  for (const [name,description] of QUICK_CATEGORIES) {
+    const b = document.createElement('button'); b.type='button'; b.className='quick-category';
+    const title=document.createElement('strong'); title.textContent=name;
+    const detail=document.createElement('span'); detail.textContent=description;
+    const count=document.createElement('small'); count.textContent='6 questions →';
+    b.append(title,detail,count); b.addEventListener('click',()=>startQuickPractice(name)); grid.append(b);
+  }
+}
+function openEssayStudio(mode) {
+  if (state.studyMode !== mode) setStudyMode(mode);
+  if (state.studyMode !== mode) return;
+  document.getElementById('practicePicker').scrollIntoView({block:'start'});
+  document.getElementById('practiceSelect').focus({preventScroll:true});
+}
+function startQuickPractice(category) {
+  if (document.getElementById('quickPracticeHome').hidden) return;
+  quickRun={category,items:QUICK_BANK.filter(q=>q[0]===category),index:0,score:0,answered:false};
+  renderQuickQuestion();
+  document.getElementById('quickSession').scrollIntoView({block:'start'});
+}
+function renderQuickQuestion() {
+  const host=document.getElementById('quickSession'); host.hidden=false; host.replaceChildren();
+  if (!quickRun) {host.hidden=true;return;}
+  const run=quickRun;
+  const heading=document.createElement('h3'); heading.textContent=run.category+' · '+(run.index<run.items.length ? (run.index+1)+' / '+run.items.length : 'Complete'); host.append(heading);
+  if(run.index>=run.items.length){
+    const p=document.createElement('p');p.textContent='First-attempt score: '+run.score+' / '+run.items.length+'. Review the explanations and practise again whenever you need.';host.append(p);
+    const retry=document.createElement('button');retry.type='button';retry.className='btn btn-primary';retry.textContent='Practise again';retry.onclick=()=>startQuickPractice(run.category);host.append(retry);return;
+  }
+  const q=run.items[run.index];run.answered=false;
+  const prompt=document.createElement('p');prompt.className='quick-prompt';prompt.textContent=q[1];host.append(prompt);
+  const feedback=document.createElement('p');feedback.className='quick-feedback';feedback.setAttribute('role','status');
+  const next=document.createElement('button');next.type='button';next.className='btn btn-primary';next.textContent='Next question';next.disabled=true;
+  const options=document.createElement('div');options.className='quick-options';
+  const shuffled=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+  for(const i of shuffled){
+    const b=document.createElement('button');b.type='button';b.textContent=q[i+2];b.className='quick-option';
+    b.onclick=()=>{if(run.answered)return;run.answered=true;const correct=i===q[6];if(correct)run.score++;for(const child of options.children)child.disabled=true;b.classList.add(correct?'quick-correct':'quick-incorrect');options.children[shuffled.indexOf(q[6])].classList.add('quick-correct');feedback.textContent=(correct?'Correct. ':'Not quite. Correct answer: '+q[q[6]+2]+' — ')+q[7];next.disabled=false;};options.append(b);
+  }
+  next.onclick=()=>{run.index++;renderQuickQuestion();host.querySelector('h3').setAttribute('tabindex','-1');host.querySelector('h3').focus();};
+  host.append(options,feedback,next);
 }
 
 // ===== ORIGINAL PRACTICE QUESTION BANK (Exercise 6 style) =====
