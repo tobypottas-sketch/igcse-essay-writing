@@ -2,9 +2,12 @@ name: Runtime Smoke
 on:
   push:
     branches: [main]
+  pull_request:
+    paths:
+      - '.github/workflows/runtime-smoke.yml'
 jobs:
   browser-smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

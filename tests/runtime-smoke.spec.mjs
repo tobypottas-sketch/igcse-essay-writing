@@ -5,8 +5,8 @@ test('Essay Writing boots standalone without browser errors', async ({ page }) =
   page.on('pageerror', error => pageErrors.push(error.message));
 
   await page.goto('http://127.0.0.1:4173/essay-app.html', { waitUntil: 'networkidle' });
-  await expect(page.locator('h1')).toContainText('IGCSE 0511 Essay Writer Dashboard');
-  await expect(page.locator('body')).toContainText('Essay Practice Tool');
+  await expect(page.locator('h1')).toHaveText('Essay Writing Studio');
+  await expect(page.locator('#quickTitle')).toHaveText('Essay practice');
   expect(pageErrors).toEqual([]);
 });
 
