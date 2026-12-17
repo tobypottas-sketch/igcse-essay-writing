@@ -418,7 +418,7 @@ textarea { resize: vertical; min-height: 80px; }
   transition: background 0.15s;
 }
 .draft-item:hover { background: #fafafa; }
-.draft-item-name { font-weight: 600; color: #333; cursor: pointer; }
+.draft-item-name { font:inherit; font-weight:600; color:#333; cursor:pointer; background:transparent; border:0; padding:2px 4px; text-align:left; border-radius:4px; }
 .draft-item-name:hover { color: #e8601c; }
 .draft-item-date { color: #999; font-size: 0.72rem; }
 .draft-item-actions { display: flex; gap: 6px; }
@@ -599,7 +599,7 @@ textarea { resize: vertical; min-height: 80px; }
 .toggle-wrap { display: flex; align-items: center; gap: 10px; }
 .toggle {
   width: 42px; height: 24px; background: #ccc; border-radius: 12px;
-  position: relative; cursor: pointer; transition: background 0.2s;
+  position: relative; cursor: pointer; transition: background 0.2s; border:0; flex-shrink:0;
 }
 .toggle.on { background: #27ae60; }
 .toggle::after {
@@ -979,25 +979,25 @@ body{background:#edf3f5;color:var(--essay-navy)}
 <style id="studio-click-feedback">
 /* Writing Studio interaction feedback: no JavaScript, no layout shift. */
 @media screen {
-  :is(button,input[type="button"],input[type="submit"],input[type="reset"],a.studio-back,a.studio-control,a.btn,a.pill,[role="button"],summary):not(:disabled):not([aria-disabled="true"]):not([hidden]){
+  :is(button,input[type="button"],input[type="submit"],input[type="reset"],a.studio-back,a.studio-control,a.btn,a.pill,[role="button"],[role="option"],summary):not(:disabled):not([aria-disabled="true"]):not([hidden]){
     cursor:pointer;touch-action:manipulation;
     transition:background-color 120ms ease,border-color 120ms ease,color 120ms ease,box-shadow 120ms ease,filter 120ms ease,transform 100ms ease;
   }
   @media(hover:hover) and (pointer:fine){
-    :is(button,input[type="button"],input[type="submit"],input[type="reset"],a.studio-back,a.studio-control,a.btn,a.pill,[role="button"],summary):not(:disabled):not([aria-disabled="true"]):not([hidden]):hover{
+    :is(button,input[type="button"],input[type="submit"],input[type="reset"],a.studio-back,a.studio-control,a.btn,a.pill,[role="button"],[role="option"],summary):not(:disabled):not([aria-disabled="true"]):not([hidden]):hover{
       filter:brightness(.96);box-shadow:0 2px 5px rgba(20,55,70,.12);
     }
   }
-  :is(button,input[type="button"],input[type="submit"],input[type="reset"],a.studio-back,a.studio-control,a.btn,a.pill,[role="button"],summary):not(:disabled):not([aria-disabled="true"]):not([hidden]):active{
+  :is(button,input[type="button"],input[type="submit"],input[type="reset"],a.studio-back,a.studio-control,a.btn,a.pill,[role="button"],[role="option"],summary):not(:disabled):not([aria-disabled="true"]):not([hidden]):active{
     transform:translateY(1px) scale(.98)!important;filter:brightness(.90)!important;box-shadow:inset 0 2px 4px rgba(16,42,56,.18)!important;transition-duration:45ms;
   }
-  :is(button,input[type="button"],input[type="submit"],input[type="reset"],a.studio-back,a.studio-control,a.btn,a.pill,[role="button"],summary):focus-visible{
+  :is(button,input[type="button"],input[type="submit"],input[type="reset"],a.studio-back,a.studio-control,a.btn,a.pill,[role="button"],[role="option"],summary):focus-visible{
     outline:3px solid #226187;outline-offset:3px;
   }
-  :is(button,input[type="button"],input[type="submit"],input[type="reset"],a.studio-back,a.studio-control,a.btn,a.pill,[role="button"],summary):is(:disabled,[aria-disabled="true"]){cursor:not-allowed}
+  :is(button,input[type="button"],input[type="submit"],input[type="reset"],a.studio-back,a.studio-control,a.btn,a.pill,[role="button"],[role="option"],summary):is(:disabled,[aria-disabled="true"]){cursor:not-allowed}
   @media(prefers-reduced-motion:reduce){
-    :is(button,input[type="button"],input[type="submit"],input[type="reset"],a.studio-back,a.studio-control,a.btn,a.pill,[role="button"],summary){transition:none!important}
-    :is(button,input[type="button"],input[type="submit"],input[type="reset"],a.studio-back,a.studio-control,a.btn,a.pill,[role="button"],summary):active{transform:none!important}
+    :is(button,input[type="button"],input[type="submit"],input[type="reset"],a.studio-back,a.studio-control,a.btn,a.pill,[role="button"],[role="option"],summary){transition:none!important}
+    :is(button,input[type="button"],input[type="submit"],input[type="reset"],a.studio-back,a.studio-control,a.btn,a.pill,[role="button"],[role="option"],summary):not(:disabled):not([aria-disabled="true"]):not([hidden]):active{transform:none!important}
   }
 }
 </style>
@@ -1471,13 +1471,13 @@ body{background:#edf3f5;color:var(--essay-navy)}
         <div class="card-body">
           <div class="form-row">
             <div class="toggle-wrap">
-              <div class="toggle" id="toggleScaffolds" onclick="toggleScaffoldSetting()"></div>
+              <button type="button" role="switch" aria-checked="false" aria-label="Show scaffolds and example tips" class="toggle" id="toggleScaffolds" onclick="toggleScaffoldSetting()"></button>
               <label style="margin:0;">Show scaffolds / example tips for students</label>
             </div>
           </div>
           <div class="form-row">
             <div class="toggle-wrap">
-              <div class="toggle" id="toggleLabels" onclick="toggleLabelsSetting()"></div>
+              <button type="button" role="switch" aria-checked="false" aria-label="Show section labels in drafting mode" class="toggle" id="toggleLabels" onclick="toggleLabelsSetting()"></button>
               <label style="margin:0;">Show section labels in drafting mode</label>
             </div>
           </div>
@@ -2013,9 +2013,9 @@ function applySettings() {
 
   // Scaffold toggle
   const ts = document.getElementById('toggleScaffolds');
-  if (ts) ts.classList.toggle('on', s.showScaffolds);
+  if (ts) { ts.classList.toggle('on',s.showScaffolds); ts.setAttribute('aria-checked',String(!!s.showScaffolds)); }
   const tl = document.getElementById('toggleLabels');
-  if (tl) tl.classList.toggle('on', s.showLabels);
+  if (tl) { tl.classList.toggle('on',s.showLabels); tl.setAttribute('aria-checked',String(!!s.showLabels)); }
 
   applyTaskDisplay();
   applyScaffolds();
@@ -2422,6 +2422,7 @@ function applyTeacherUI() {
 function toggleScaffoldSetting() {
   state.settings.showScaffolds = !state.settings.showScaffolds;
   document.getElementById('toggleScaffolds').classList.toggle('on', state.settings.showScaffolds);
+  document.getElementById('toggleScaffolds').setAttribute('aria-checked',String(state.settings.showScaffolds));
   applyScaffolds();
   applyPhrases();
   saveState();
@@ -2430,6 +2431,7 @@ function toggleScaffoldSetting() {
 function toggleLabelsSetting() {
   state.settings.showLabels = !state.settings.showLabels;
   document.getElementById('toggleLabels').classList.toggle('on', state.settings.showLabels);
+  document.getElementById('toggleLabels').setAttribute('aria-checked',String(state.settings.showLabels));
   applyLabels();
   saveState();
 }
@@ -3190,7 +3192,8 @@ function renderDraftsList() {
     const item = document.createElement('div');
     item.className = 'draft-item';
     const info = document.createElement('div');
-    const name = document.createElement('span');
+    const name = document.createElement('button');
+    name.type = 'button';
     name.className = 'draft-item-name';
     name.textContent = d.name;
     name.addEventListener('click', () => loadDraft(d.name));
