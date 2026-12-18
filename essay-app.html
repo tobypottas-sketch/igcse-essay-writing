@@ -1001,6 +1001,55 @@ body{background:#edf3f5;color:var(--essay-navy)}
   }
 }
 </style>
+<style>
+/* Compact workspace: final cascade, preserving existing controls and modes. */
+@media(min-width:901px){
+#writingStudioBanner{min-height:94px;padding:10px 18px;grid-template-columns:130px minmax(0,1fr) 340px;gap:14px}
+#writingStudioBanner .studio-logo{width:130px;height:60px}
+#writingStudioBanner .studio-title h1{font-size:27px}
+#writingStudioBanner .studio-subtitle{margin-top:3px}
+#panel-plan,#panel-draft{max-width:1180px}
+#panel-plan .essay-plan-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#panel-plan .essay-plan-fields{grid-template-columns:1fr;gap:8px}
+#panel-draft.active{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);gap:12px;align-items:start}
+#panel-draft #wcMeter{grid-column:1/-1;grid-row:1}
+#panel-draft .draft-paper{grid-column:1;grid-row:2/4}
+#panel-draft #draftTaskReference{grid-column:2;grid-row:2;margin:0}
+#panel-draft .draft-plan-reference{grid-column:2;grid-row:3}
+#panel-draft #draftActionGroup,#panel-draft .draft-clear-all-row{grid-column:1/-1}
+}
+#panel-task .quick-home{padding:14px;margin-bottom:12px}
+#panel-task .quick-heading{padding:10px 15px}
+#panel-task .quick-heading h2{font-size:1.35rem;margin:0 0 3px}
+#panel-task .quick-kicker{display:none}
+#panel-task .quick-grid{margin:9px 0;gap:8px}
+#panel-task .quick-category{min-height:94px;padding:10px}
+#panel-task .quick-studio,#panel-task .model-entry{padding:9px 12px;margin-top:8px}
+#panel-task #practicePicker,#panel-task #taskBanner,#panel-task #promptIdeasDisplay{margin-bottom:8px}
+#panel-task #practicePicker .card-body,#panel-task #promptIdeasDisplay .card-body{padding:12px 16px}
+#panel-task #taskBanner{padding:14px 18px}
+#panel-plan .essay-plan-card>.card-body{padding:14px}
+#panel-plan .essay-plan-stage{padding:12px}
+#panel-plan .essay-plan-stage-heading{padding-bottom:8px;margin-bottom:8px}
+#panel-plan .essay-plan-fields label{margin-bottom:4px}
+#panel-plan .essay-plan-fields textarea{height:64px;min-height:64px;padding:8px 10px}
+#panel-plan .essay-plan-actions{margin-top:12px;padding-top:10px}
+#panel-draft #wcMeter{padding:8px 12px;margin:0 0 8px}
+#panel-draft .section-wc{margin-top:4px}
+#panel-draft .draft-paper{padding:14px 18px}
+#panel-draft .draft-paper-heading{padding-bottom:8px;margin-bottom:0}
+#panel-draft .draft-paper-heading h2{font-size:1.4rem}
+#panel-draft .draft-paper>.card{padding:9px 0}
+#panel-draft .draft-paper>.card>.card-header{padding-bottom:5px}
+#panel-draft .draft-paper textarea,#panel-draft .draft-paper #draftIntro,#panel-draft .draft-paper #draftConc{min-height:76px;height:90px;padding:9px 11px;line-height:1.5}
+#panel-draft .draft-plan-reference{border:1px solid #c8ded6;border-radius:12px;background:#edf7f1;padding:12px;margin-bottom:10px}
+#panel-draft .draft-plan-reference[hidden]{display:none!important}
+#panel-draft .draft-plan-reference h3{font-size:1rem;margin:0 0 8px;color:#176b59}
+#panel-draft .draft-plan-reference dl{margin:0}
+#panel-draft .draft-plan-reference dt{font-weight:700;font-size:.82rem;margin-top:8px;color:#24594d}
+#panel-draft .draft-plan-reference dd{margin:2px 0;font-size:.85rem;white-space:pre-wrap;overflow-wrap:anywhere}
+@media print{#panel-draft .draft-plan-reference{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -1190,6 +1239,7 @@ body{background:#edf3f5;color:var(--essay-navy)}
   <!-- ========== TAB: DRAFT ========== -->
   <div class="tab-panel" id="panel-draft">
     <div id="draftTaskReference" class="quick-task-reference" hidden></div>
+    <aside id="draftPlanReference" class="draft-plan-reference no-print" hidden><h3>Your planning notes</h3><dl></dl></aside>
     <!-- Word count meter -->
     <div class="wc-meter no-print" id="wcMeter">
       <div style="display:flex;justify-content:space-between;align-items:baseline;">
@@ -2189,6 +2239,7 @@ function switchTab(tab) {
   const panel = document.getElementById('panel-' + tab);
   if (btn) btn.classList.add('active');
   if (panel) panel.classList.add('active');
+  if (tab === 'draft') renderDraftPlanReference();
   if (tab === 'review' || tab === 'preview') updateAll();
 
   // Each tab is a separate page-like workspace. Returning to the same
@@ -2445,6 +2496,25 @@ function onDraftInput() {
   scheduleAutosave();
 }
 
+function renderDraftPlanReference() {
+  const host = document.getElementById('draftPlanReference');
+  if (!host) return;
+  const list = host.querySelector('dl');
+  list.replaceChildren();
+  host.hidden = state.studyMode === 'exam';
+  if (host.hidden) return;
+  const labels = ['Task','Position','Main reason','Supporting example','Alternative view','Evaluation','Conclusion'];
+  labels.forEach((label,i) => {
+    const value = document.getElementById('planQ'+(i+1)).value.trim();
+    if (!value) return;
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = label; dd.textContent = value; list.append(dt,dd);
+  });
+  if (!list.children.length) {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = 'No notes yet'; dd.textContent = 'Use Plan to prepare your ideas.'; list.append(dt,dd);
+  }
+}
 function onPlanInput() {
   scheduleAutosave();
 }
